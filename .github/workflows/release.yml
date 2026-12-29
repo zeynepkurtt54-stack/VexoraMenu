@@ -1,0 +1,43 @@
+name: Build VexoraPack & VexoraMenu
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZIP paket olustur ve SHA-1 hesapla
+        run: |
+          cd pack
+          zip -r ../VexoraPack.zip .
+          cd ..
+          sha1sum VexoraPack.zip > VexoraPack.sha1
+          cat VexoraPack.sha1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VexoraPack-zip
+          path: |
+            VexoraPack.zip
+            VexoraPack.sha1
+
+  build-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Maven ile derle
+        run: |
+          cd plugin
+          mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VexoraMenu-jar
+          path: plugin/target/VexoraMenu.jar
