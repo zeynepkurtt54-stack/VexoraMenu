@@ -1,0 +1,9 @@
+name: VexoraMenu
+version: 1.0.0
+main: com.yusuf.vexoramenu.VexoraMenuPlugin
+api-version: "1.21"
+commands:
+  ayarlar:
+    description: Vexora sunucu ayarlari menusu
+    usage: /ayarlar
+    
